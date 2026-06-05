@@ -1,0 +1,104 @@
+{% extends 'gallery/base.html' %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Обязательная информация</p>
+        <h1>Сведения о медицинской организации</h1>
+        <p class="hero-text">Информация для пациентов о юридическом лице, порядке записи, услугах, врачах и контактах.</p>
+    </div>
+</section>
+
+<section class="section container info-layout">
+    <article class="info-card">
+        <h2>Основные сведения</h2>
+        <dl class="details-list">
+            <dt>Полное наименование</dt><dd>{{ site_info.full_name }}</dd>
+            <dt>Краткое наименование</dt><dd>{{ site_info.short_name }}</dd>
+            <dt>Дата регистрации</dt><dd>{{ site_info.registered_at|date:'d.m.Y' }}</dd>
+            <dt>Руководитель</dt><dd>{{ site_info.director }}</dd>
+            <dt>ИНН / КПП</dt><dd>{{ site_info.inn }} / {{ site_info.kpp }}</dd>
+            <dt>ОГРН</dt><dd>{{ site_info.ogrn }}</dd>
+            <dt>Уставный капитал</dt><dd>{{ site_info.authorized_capital }}</dd>
+            <dt>Категория</dt><dd>{{ site_info.business_category }}</dd>
+            <dt>Статус</dt><dd>{{ site_info.status_text }}</dd>
+            <dt>Основной вид деятельности</dt><dd>{{ site_info.activity_text }}</dd>
+        </dl>
+    </article>
+
+    <article class="info-card">
+        <h2>Адреса и контакты</h2>
+        <dl class="details-list">
+            <dt>Юридический адрес</dt><dd>{{ site_info.legal_address }}</dd>
+            <dt>Адрес приёма пациентов</dt><dd>{{ site_info.actual_address }}</dd>
+            <dt>Телефон</dt><dd><a href="tel:+73843725455">{{ site_info.phone }}</a></dd>
+            {% if site_info.email %}<dt>Email</dt><dd><a href="mailto:{{ site_info.email }}">{{ site_info.email }}</a></dd>{% endif %}
+            <dt>Режим работы</dt><dd>{{ site_info.working_hours }}</dd>
+        </dl>
+    </article>
+
+    <article class="info-card">
+        <h2>Лицензия и платные услуги</h2>
+        <p>{{ site_info.license_info|linebreaksbr }}</p>
+        {% if site_info.license_file %}
+            <p><a class="text-link" href="{{ site_info.license_file.url }}" target="_blank" rel="noopener">Скачать выписку из реестра лицензий / файл лицензии</a></p>
+        {% endif %}
+        <h3>Порядок записи на приём</h3>
+        <p>{{ site_info.appointment_rules|linebreaksbr }}</p>
+        <h3>Правила оказания платных медицинских услуг</h3>
+        <p>{{ site_info.paid_services_rules|linebreaksbr }}</p>
+        <h3>Сроки ожидания</h3>
+        <p>{{ site_info.waiting_times }}</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Услуги и цены</h2>
+        <div class="price-table" role="table" aria-label="Услуги и цены">
+            <div class="price-row price-head" role="row">
+                <div role="columnheader">Услуга</div>
+                <div role="columnheader">Описание</div>
+                <div role="columnheader">Цена</div>
+            </div>
+            {% for service in services %}
+                <div class="price-row" role="row">
+                    <div role="cell"><strong>{{ service.title }}</strong></div>
+                    <div role="cell">{{ service.short_description }}</div>
+                    <div role="cell">{{ service.price }}</div>
+                </div>
+            {% empty %}
+                <p>Услуги пока не добавлены.</p>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="info-card">
+        <h2>Медицинские работники</h2>
+        {% for doctor in doctors %}
+            <div class="doctor-legal">
+                <h3>{{ doctor.name }}</h3>
+                <p><strong>Должность:</strong> {{ doctor.position }}</p>
+                {% if doctor.schedule %}<p><strong>График приёма:</strong> {{ doctor.schedule }}</p>{% endif %}
+                {% if doctor.education %}<p><strong>Образование:</strong> {{ doctor.education }}</p>{% endif %}
+                {% if doctor.certificate %}<p><strong>Сертификат / аккредитация:</strong> {{ doctor.certificate }}</p>{% endif %}
+            </div>
+        {% empty %}
+            <p>Сведения о врачах пока не добавлены.</p>
+        {% endfor %}
+    </article>
+
+    <article class="info-card">
+        <h2>Доступность и контролирующие органы</h2>
+        <h3>Доступность для инвалидов и маломобильных пациентов</h3>
+        <p>{{ site_info.accessibility_text|linebreaksbr }}</p>
+        <h3>Контролирующие органы</h3>
+        <p>{{ site_info.supervising_authorities|linebreaksbr }}</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Местоположение</h2>
+        <div class="map-card wide-map" aria-label="Карта расположения клиники">
+            {{ site_info.yandex_map_iframe|safe }}
+        </div>
+    </article>
+</section>
+{% endblock %}

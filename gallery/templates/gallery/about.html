@@ -1,0 +1,75 @@
+{% extends 'gallery/base.html' %}
+
+{% block content %}
+<section class="hero about-hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="eyebrow">О клинике</p>
+            <h1>ООО «{{ site_info.short_name }}»</h1>
+            <p class="hero-text">
+                {{ site_info.full_name }} зарегистрировано {{ site_info.registered_at|date:'d.m.Y' }}.
+                Основной вид деятельности — {{ site_info.activity_text|lower }}.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{% url 'home' %}#appointment">Записаться на приём</a>
+                <a class="btn btn-secondary" href="{% url 'legal_info' %}">Сведения о клинике</a>
+            </div>
+        </div>
+        <aside class="hero-card">
+            <div class="hero-card-icon" aria-hidden="true">💙</div>
+            <h2>Краткая справка</h2>
+            <p><strong>Руководитель:</strong> {{ site_info.director }}</p>
+            <p><strong>ИНН:</strong> {{ site_info.inn }}</p>
+            <p><strong>ОГРН:</strong> {{ site_info.ogrn }}</p>
+            <p><strong>Статус:</strong> {{ site_info.status_text }}</p>
+        </aside>
+    </div>
+</section>
+
+<section class="section container" aria-labelledby="team-title">
+    <div class="section-heading">
+        <p class="eyebrow">Специалисты</p>
+        <h2 id="team-title">Врачи</h2>
+    </div>
+    <div class="doctors-grid">
+        {% for doctor in doctors %}
+            <article class="doctor-card doctor-card-wide">
+                {% if doctor.photo %}
+                    <img class="doctor-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.name }}">
+                {% else %}
+                    <div class="doctor-avatar" aria-hidden="true">{{ doctor.name|first }}</div>
+                {% endif %}
+                <div>
+                    <h3>{{ doctor.name }}</h3>
+                    <p class="doctor-role">{{ doctor.position }}</p>
+                    {% if doctor.schedule %}<p><strong>График приёма:</strong> {{ doctor.schedule }}</p>{% endif %}
+                    {% if doctor.education %}<p><strong>Образование:</strong> {{ doctor.education }}</p>{% endif %}
+                    {% if doctor.certificate %}<p><strong>Сертификат / аккредитация:</strong> {{ doctor.certificate }}</p>{% endif %}
+                    {% if doctor.description %}<p>{{ doctor.description }}</p>{% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>Врачи пока не добавлены в админке.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section container split-section">
+    <div>
+        <p class="eyebrow">Контакты</p>
+        <h2>Как нас найти</h2>
+        <p>Свяжитесь с клиникой по телефону или приходите по адресу приёма пациентов.</p>
+    </div>
+    <div class="contact-box large-contact">
+        <p><strong>Телефон:</strong> <a href="tel:+73843725455">{{ site_info.phone }}</a></p>
+        <p><strong>Адрес:</strong> {{ site_info.actual_address }}</p>
+        <p><strong>График:</strong> {{ site_info.working_hours }}</p>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="map-card wide-map" aria-label="Карта расположения клиники">
+        {{ site_info.yandex_map_iframe|safe }}
+    </div>
+</section>
+{% endblock %}

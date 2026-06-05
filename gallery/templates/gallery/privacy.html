@@ -1,0 +1,30 @@
+{% extends 'gallery/base.html' %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Персональные данные</p>
+        <h1>Политика обработки персональных данных</h1>
+        <p class="hero-text">Раздел нужен для формы записи и информирования пользователей сайта.</p>
+    </div>
+</section>
+
+<section class="section container narrow-content">
+    <article class="info-card">
+        <h2>Оператор персональных данных</h2>
+        <p>{{ site_info.full_name }}</p>
+        <p><strong>Адрес:</strong> {{ site_info.legal_address }}</p>
+        <p><strong>Телефон:</strong> {{ site_info.phone }}</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Политика</h2>
+        <p>{{ site_info.privacy_policy|linebreaksbr }}</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Согласие при отправке формы</h2>
+        <p>{{ site_info.personal_data_consent|linebreaksbr }}</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends 'gallery/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="eyebrow">Стоматологическая практика</p>
+            <h1>Стоматология «{{ site_info.short_name }}» в Новокузнецке</h1>
+            <p class="hero-text">
+                Приём пациентов по адресу: {{ site_info.actual_address }}. Запишитесь на консультацию,
+                лечение или профилактический приём — администратор подтвердит удобное время.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#appointment">Записаться на приём</a>
+                <a class="btn btn-secondary" href="tel:+73843725455">Позвонить: {{ site_info.phone }}</a>
+            </div>
+            <div class="hero-stats" aria-label="Краткая информация о клинике">
+                <div>
+                    <strong>2006</strong>
+                    <span>год регистрации</span>
+                </div>
+                <div>
+                    <strong>ИНН</strong>
+                    <span>{{ site_info.inn }}</span>
+                </div>
+                <div>
+                    <strong>📍</strong>
+                    <span>проспект Курако, 3</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Контактная карточка клиники">
+            <div class="hero-card-icon" aria-hidden="true">🦷</div>
+            <h2>Запись на приём</h2>
+            <p>{{ site_info.appointment_rules }}</p>
+            <ul class="check-list">
+                <li>Услуги и цены редактируются в админке</li>
+                <li>Фото и данные врачей загружаются через админку</li>
+                <li>Заявки сохраняются в разделе «Заявки на приём»</li>
+            </ul>
+            <a class="btn btn-primary btn-wide" href="#appointment">Оставить заявку</a>
+        </aside>
+    </div>
+</section>
+
+<section class="section container" id="services" aria-labelledby="services-title">
+    <div class="section-heading">
+        <p class="eyebrow">Услуги</p>
+        <h2 id="services-title">Услуги и ориентировочные цены</h2>
+        <p>Этот блок полностью редактируется в админке Django: название, описание, цена, категория, порядок вывода.</p>
+    </div>
+    <div class="cards-grid">
+        {% for service in services %}
+            <article class="service-card">
+                <div class="card-icon" aria-hidden="true">{{ service.icon }}</div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.short_description }}</p>
+                {% if service.duration %}<p class="muted">Длительность: {{ service.duration }}</p>{% endif %}
+                <span class="price">{{ service.price }}</span>
+            </article>
+        {% empty %}
+            <article class="service-card">
+                <h3>Услуги пока не добавлены</h3>
+                <p>Добавьте услуги в админке: Gallery → Услуги.</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section soft-section" id="doctors" aria-labelledby="doctors-title">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Специалисты</p>
+            <h2 id="doctors-title">Врачи клиники</h2>
+            <p>Данные врача, график приёма, образование, сертификаты и фото редактируются в админке.</p>
+        </div>
+        <div class="doctors-grid">
+            {% for doctor in doctors %}
+                <article class="doctor-card">
+                    {% if doctor.photo %}
+                        <img class="doctor-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.name }}">
+                    {% else %}
+                        <div class="doctor-avatar" aria-hidden="true">{{ doctor.name|first }}</div>
+                    {% endif %}
+                    <div>
+                        <h3>{{ doctor.name }}</h3>
+                        <p class="doctor-role">{{ doctor.position }}</p>
+                        {% if doctor.experience %}<p class="doctor-exp">{{ doctor.experience }}</p>{% endif %}
+                        {% if doctor.schedule %}<p><strong>График приёма:</strong> {{ doctor.schedule }}</p>{% endif %}
+                        {% if doctor.description %}<p>{{ doctor.description }}</p>{% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <article class="doctor-card">
+                    <div class="doctor-avatar" aria-hidden="true">В</div>
+                    <div>
+                        <h3>Востриков Олег Жоржович</h3>
+                        <p class="doctor-role">Врач-стоматолог</p>
+                        <p>Добавьте подробные сведения и фото врача в админке.</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section container split-section">
+    <div>
+        <p class="eyebrow">Информация пациентам</p>
+        <h2>Открытая информация о клинике</h2>
+        <p>
+            Для медицинского сайта важны не только дизайн и форма записи, но и сведения о лицензии,
+            юридическом лице, правилах записи, платных услугах, врачах и контролирующих органах.
+        </p>
+        <a class="btn btn-secondary" href="{% url 'legal_info' %}">Открыть сведения</a>
+    </div>
+    <div class="features-list">
+        <div class="feature-item">
+            <span>01</span>
+            <div>
+                <h3>Юридические сведения</h3>
+                <p>ИНН, КПП, ОГРН, адрес, руководитель, статус и основной вид деятельности.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span>02</span>
+            <div>
+                <h3>Данные о врачах</h3>
+                <p>ФИО, должность, график, образование, сертификаты/аккредитация и фото.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span>03</span>
+            <div>
+                <h3>Персональные данные</h3>
+                <p>Форма записи содержит обязательное согласие на обработку данных.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section soft-section" id="contacts" aria-labelledby="contacts-title">
+    <div class="container map-grid">
+        <div>
+            <p class="eyebrow">Как нас найти</p>
+            <h2 id="contacts-title">Контакты и карта</h2>
+            <div class="contact-box large-contact">
+                <p><strong>Телефон:</strong> <a href="tel:+73843725455">{{ site_info.phone }}</a></p>
+                <p><strong>Адрес:</strong> {{ site_info.actual_address }}</p>
+                <p><strong>Режим работы:</strong> {{ site_info.working_hours }}</p>
+                {% if site_info.email %}<p><strong>Email:</strong> <a href="mailto:{{ site_info.email }}">{{ site_info.email }}</a></p>{% endif %}
+                {% if site_info.yandex_reviews_url %}
+                    <p><a class="text-link" href="{{ site_info.yandex_reviews_url }}" target="_blank" rel="noopener">Отзывы и карточка организации на Яндекс.Картах</a></p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="map-card" aria-label="Карта расположения клиники">
+            {{ site_info.yandex_map_iframe|safe }}
+        </div>
+    </div>
+</section>
+
+<section class="section container appointment-section" id="appointment" aria-labelledby="appointment-title">
+    <div class="appointment-info">
+        <p class="eyebrow">Онлайн-заявка</p>
+        <h2 id="appointment-title">Оставьте заявку на приём</h2>
+        <p>
+            Форма не заменяет медицинскую консультацию. Администратор свяжется с вами для уточнения времени и деталей записи.
+        </p>
+        <div class="contact-box">
+            <p><strong>Телефон:</strong> {{ site_info.phone }}</p>
+            <p><strong>Адрес:</strong> {{ site_info.actual_address }}</p>
+        </div>
+    </div>
+
+    <form class="appointment-form" method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            {% if field.name == 'consent' %}
+                <label class="checkbox-label" for="{{ field.id_for_label }}">
+                    {{ field }}
+                    <span>{{ field.label }}. <a href="{% url 'privacy' %}" target="_blank">Политика обработки персональных данных</a>.</span>
+                </label>
+            {% else %}
+                <label class="form-label" for="{{ field.id_for_label }}">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                </label>
+            {% endif %}
+            {% if field.errors %}
+                <small class="field-error">{{ field.errors|striptags }}</small>
+            {% endif %}
+        {% endfor %}
+
+        <button class="btn btn-primary btn-wide" type="submit">Отправить заявку</button>
+        <p class="form-note">{{ site_info.personal_data_consent }}</p>
+    </form>
+</section>
+{% endblock %}
